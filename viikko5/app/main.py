@@ -132,7 +132,7 @@ HTML_TEMPLATE = """
         </form>
 
         <div class="meta">
-            Käynnissä oleva versio: <code>{{ commit_sha }}</code> |
+            Käynnissä oleva versio: <code>{{ commit_sha }}</code>
             
         </div>
     </div>
