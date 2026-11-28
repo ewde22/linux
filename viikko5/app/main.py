@@ -183,7 +183,7 @@ HTML_TEMPLATE = """
             <li><strong>Julkinen chat &amp; istunnot:</strong> <code>/viikko5/</code> on julkisesti saavutettavissa, malli vastaa viesteihin, historia säilyy sivun päivityksen (F5) yli ja uusi Incognito-istunto alkaa tyhjänä.</li>
             <li><strong>Verkkoeristys:</strong> <code>ss -ltnp</code> vahvistaa, että Gunicorn (<code>127.0.0.1:5005</code>) ja Ollama (<code>127.0.0.1:11434</code>) kuuntelevat vain localhostia.</li>
             <li><strong>Automaattinen julkaisu &amp; SHA:</strong> Useat pushit <code>main</code>-haaraan päivittivät palvelun automaattisesti ja <code>/viikko5/health</code> päivitti vastaavan commit SHA -tunnisteen.</li>
-            <li><strong>Virheellisen testin esto:</strong> Tahallinen epäonnistuva testi (commit <code>b2d9881</code>) pysähtyi CI-vaiheeseen (<a href="https://github.com" target="_blank">Actions-ajo</a>) eikä käynnistänyt julkaisua.</li>
+            <li><strong>Virheellisen testin esto:</strong> Tahallinen epäonnistuva testi (commit <code>b2d9881</code>) pysähtyi CI-vaiheeseen, eikä käynnistänyt julkaisua.</li>
             <li><strong>Uudelleenkäynnistys:</strong> Palvelimen uudelleenkäynnistyksen jälkeen sekä <code>viikko5.service</code> että <code>ollama.service</code> käynnistyivät automaattisesti ilman käsin tehtäviä toimia.</li>
             <li><strong>Aiempien viikkojen sivut:</strong> Viikkojen 1–4 sivut toimivat edelleen alkuperäisissä osoitteissaan.</li>
         </ul>
