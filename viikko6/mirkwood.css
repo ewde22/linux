@@ -1,0 +1,163 @@
+html, body {
+  background: #0d1410 url('/viikko6/mirkwood.png') no-repeat center center fixed !important;
+  background-size: cover !important;
+  color: #e6eadf !important;
+  font-family: 'Courier New', monospace !important;
+}
+
+header, nav, footer, .footer {
+  background: rgba(13, 22, 17, 0.78) !important;
+  border-color: #3e5948 !important;
+  color: #cdd6c5 !important;
+}
+
+#search_form, .search_box, input[type="text"], #q {
+  background: rgba(18, 30, 24, 0.88) !important;
+  color: #f0f4ea !important;
+  border: 2px solid #5c7d67 !important;
+  border-radius: 8px !important;
+}
+
+input[type="text"]::placeholder, #q::placeholder {
+  color: #9cb09e !important;
+}
+
+button[type="submit"], #send_search {
+  background: #2f4d3a !important;
+  color: #e8dec3 !important;
+  border: 2px solid #7c9c84 !important;
+}
+
+article.result, .result, .infobox, .panel {
+  background: rgba(15, 24, 19, 0.86) !important;
+  border: 1px solid #466350 !important;
+  border-radius: 8px !important;
+  padding: 16px !important;
+  margin-bottom: 14px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55) !important;
+}
+
+article.result h3 a, .result h3 a, a {
+  color: #a8d5ba !important;
+}
+
+article.result h3 a:hover, .result h3 a:hover, a:hover {
+  color: #e6c885 !important;
+}
+
+article.result p, .result p, .content {
+  color: #dce3d5 !important;
+}
+
+.url, cite {
+  color: #8eb399 !important;
+}
+
+/* Piilota sininen SVG-logo ja näytä tilalla teemaan sopiva otsikko */
+.title svg, #main_logo svg {
+  display: none !important;
+}
+
+.title::after, #main_logo::after {
+  content: "MIRKWOOD";
+  display: block;
+  font-family: 'Courier New', monospace;
+  font-size: 3.2rem;
+  font-weight: bold;
+  letter-spacing: 0.25em;
+  color: #e3cfa0;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 8px rgba(142, 179, 153, 0.45);
+  margin-bottom: 14px;
+}
+
+/* Siisti hakupalkin sisällä oleva tyhjennysnappi */
+#clear_search, button[type="reset"] {
+  background: transparent !important;
+  color: #9cb09e !important;
+  border: none !important;
+}
+
+/* Piilota alkuperäinen sininen SearXNG-logo kokonaan */
+.title > *, #main_logo > *, h1.title svg, h1.title img {
+  display: none !important;
+}
+
+/* Poista sininen taustakuva .title-elementistä */
+.title, #main_logo, h1.title {
+  background: none !important;
+  background-image: none !important;
+  height: auto !important;
+  width: auto !important;
+}
+
+@import url('https://googleapis.com');
+
+.title::after, #main_logo::after {
+  content: "MIRKWOOD";
+  display: block;
+  font-family: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', Georgia, serif !important;
+  font-size: 3.6rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.28em !important;
+  color: #ebd5a0 !important;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.95), 0 0 14px rgba(212, 175, 55, 0.4) !important;
+  margin-bottom: 18px !important;
+}
+
+/* Pidä MIRKWOOD aina yhdellä rivillä ja skaalaa koko sivupalkkiin sopivaksi */
+.title::after, #main_logo::after {
+  white-space: nowrap !important;
+}
+
+#sidebar .title::after, .infobox .title::after {
+  font-size: 1.8rem !important;
+  letter-spacing: 0.16em !important;
+}
+
+/* Vaalenna hakusanojen korostukset, kategoriavälilehdet ja ylälinkit */
+.highlight, em, strong {
+  color: #ebd5a0 !important;
+  background: rgba(92, 125, 103, 0.35) !important;
+  padding: 0 3px !important;
+  border-radius: 3px !important;
+}
+
+#categories label, .category label, #links_on_top a {
+  background: rgba(15, 24, 19, 0.85) !important;
+  color: #e6eadf !important;
+  border: 1px solid #5c7d67 !important;
+  border-radius: 5px !important;
+  padding: 3px 8px !important;
+}
+
+/* Aseta kultainen haltiakirjoitus yläpalkin taustakuvaksi */
+#search_header, header, .search_header, #main_results > header {
+  background: #0d1611 url('/viikko6/elvish_header.png') no-repeat top center !important;
+  background-size: cover !important;
+  border-bottom: 2px solid #8c6d3f !important;
+  padding-top: 28px !important;
+}
+
+/* Muuta vasemman reunan sininen logo kultaiseksi */
+#search_logo svg, #search_logo img, a.home svg {
+  filter: sepia(100%) saturate(300%) brightness(95%) hue-rotate(5deg) !important;
+}
+
+/* Selkeytä oikean yläkulman linkit */
+#links_on_top a, #links_on_top button {
+  background: rgba(13, 22, 17, 0.85) !important;
+  color: #ebd5a0 !important;
+  border: 1px solid #8c6d3f !important;
+}
+
+/* Poista haltiakirjoituspalkki hakukoneen etusivulta */
+.page_index #search_header,
+.page_index header,
+.page_index .search_header,
+#main_index #search_header,
+#main_index header {
+  background: transparent !important;
+  background-image: none !important;
+  border-bottom: none !important;
+  padding-top: 0 !important;
+}

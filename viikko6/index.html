@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viikko 6 — Docker, SearXNG, DynDNS ja HTTPS</title>
+  <style>
+    body {
+      max-width: 820px;
+      margin: 40px auto;
+      padding: 0 20px;
+      font-family: 'Courier New', monospace;
+      line-height: 1.6;
+      background: #ece9df url('rivendell.png') no-repeat center center fixed;
+      background-size: cover;
+      color: #2c352d;
+    }
+    .card {
+      background: rgba(248, 246, 240, 0.91);
+      border: 2px solid #9eb09b;
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    h1, h2, h3 {
+      margin-top: 0;
+      color: #2f4534;
+    }
+    a {
+      color: #3a6345;
+      font-weight: bold;
+    }
+    a:hover {
+      color: #7d6636;
+    }
+    code, pre {
+      font-family: 'Courier New', monospace;
+      background: #e3e7dc;
+      color: #2c352d;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    pre {
+      padding: 14px;
+      overflow-x: auto;
+    }
+    img {
+      max-width: 100%;
+      border: 2px solid #9eb09b;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Viikko 6: Docker, SearXNG, DynDNS ja HTTPS</h1>
+    <p>Tällä sivulla on koottuna viikon 6 tehtävien (tehtävä A ja tehtävä B) ratkaisut, linkit ja kuvatodisteet palvelimelta B (<code>86.50.231.159</code>).</p>
+  </div>
+
+ <div class="card">
+    <h2>Palvelujen linkit</h2>
+    <ul>
+      <li><strong>SearXNG-metahakukone (Tehtävä A):</strong> <a href="http://86.50.231.159/salainenhakukone/" target="_blank">http://86.50.231.159/salainenhakukone/</a></li>
+      <li><strong>HTTPS-virtuaalipalvelin (Tehtävä B):</strong> <a href="https://srv022.dyn.oulu.net" target="_blank">https://srv022.dyn.oulu.net</a></li>
+      <li><strong>HTTP-virtuaalipalvelin (Tehtävä B):</strong> <a href="http://fip-86-50-231-159.kaj.poutavm.fi" target="_blank">http://fip-86-50-231-159.kaj.poutavm.fi</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Tehtävä A: Docker ja SearXNG-hakukone</h2>
+    <p>Asensin Dockerin (<code>docker.io</code>) ja käynnistin <code>searxng/searxng:latest</code>-kontin taustalle kuuntelemaan paikallista porttia <code>127.0.0.1:8080</code>. Nginxin oletuspalvelimelle lisättiin <code>location /salainenhakukone/</code> -ohjaus.</p>
+    <h3>Kuvaruutukaappaus: docker ps ja docker stats</h3>
+    <img src="ps_stats.PNG" alt="Docker ps ja docker stats -tulosteet">
+  </div>
+
+  <div class="card">
+    <h2>Tehtävä B: DynDNS, Wildcard-HTTPS ja virtuaalipalvelimet</h2>
+    <ul>
+      <li><strong>Dynaaminen DNS:</strong> Varasin nimen <code>srv022.dyn.oulu.net</code> ja päivitin sen A-tietueen Hurricane Electricin rajapinnan kautta osoittamaan IP-osoitteeseen <code>86.50.231.159</code>.</li>
+      <li><strong>Wildcard-HTTPS-varmenne ja palomuuri:</strong> Avasin CSC cPoutan palomuurista TCP-portin 443 (HTTPS), siirsin <code>dyn.oulu.net</code>-wildcard-varmenteen ja yksityisen avaimen suojattuun <code>/etc/nginx/ssl/dyn.oulu.net/certs/</code>-hakemistoon (<code>chmod 600</code>).</li>
+      <li><strong>Kaksi virtuaalipalvelinta:</strong> Määritin Nginxille kaksi erillistä <code>server</code>-lohkoa omilla juurihakemistoillaan: <code>/var/www/https-site</code> (HTTPS, portti 443) ja <code>/var/www/http-site</code> (HTTP, portti 80).</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Sivujen taustakuvat</h2>
+    <p>HTTP- ja HTTPS-virtuaalipalvelinten taustakuvat ovat omia ottamiani valokuvia. Dokumentaatiosivun sekä hakukonesivun taustakuvat ovat tekoälyn generoimia.</p>
+  </div>
+</body>
+</html>
